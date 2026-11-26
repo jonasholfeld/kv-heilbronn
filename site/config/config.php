@@ -29,7 +29,8 @@ return [
     'cache' => [
         'pages' => [
             'active' => !$isDebug,
-            'ignore' => fn ($page) => $page->template()->name() === 'error',
+            // home picks random items (archive exhibition, edition, catalogue) on every load
+            'ignore' => fn ($page) => in_array($page->template()->name(), ['error', 'home'], true),
         ],
     ],
 

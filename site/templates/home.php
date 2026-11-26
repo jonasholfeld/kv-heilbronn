@@ -22,9 +22,9 @@ if ($ausstellungen) {
 
 usort($futureEvents, fn ($a, $b) => strcmp($a->startdatum()->toDate('Y-m-d'), $b->startdatum()->toDate('Y-m-d')));
 
-// Order: current, then preview. Without a preview, an archive exhibition fills the gap.
+// Order: current, then preview, then a random archive exhibition
 $archiveFallbackExhibition = null;
-if (empty($futureEvents) && !empty($archiveEvents)) {
+if (!empty($archiveEvents)) {
   $archiveFallbackExhibition = $archiveEvents[array_rand($archiveEvents)];
 }
 
@@ -80,15 +80,14 @@ $termineItems = $terminePage
   <?php endif ?>
 
     <?php
-  $editionId = site()->editionItem()->value();
-  $edition = $editionId ? page($editionId) : null;
+  // One random item from each pool chosen in the Panel (page cache is off for home)
+  $edition = site()->editionItems()->toPages()->shuffle()->first();
   if ($edition): ?>
     <?= snippet('shopitempreview', ['item' => $edition, 'itemLabel' => 'Edition']) ?>
   <?php endif ?>
 
     <?php
-  $katalogId = site()->katalogItem()->value();
-  $katalog = $katalogId ? page($katalogId) : null;
+  $katalog = site()->katalogItems()->toPages()->shuffle()->first();
   if ($katalog): ?>
     <?= snippet('shopitempreview', ['item' => $katalog, 'itemLabel' => 'Katalog']) ?>
   <?php endif ?>

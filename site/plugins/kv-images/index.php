@@ -17,11 +17,13 @@ App::plugin('kv/images', [
 
             return array_values($result);
         },
+        // Quality 88: the global 78 visibly smoothed out fine textures
+        // (paper grain, small type on catalogue covers)
         'srcsetThumbs' => function (?int $max = null): array {
             $thumbs = [];
 
             foreach ($this->srcsetWidths($max) as $width) {
-                $thumbs[$width] = $this->thumb(['width' => $width, 'format' => 'webp']);
+                $thumbs[$width] = $this->thumb(['width' => $width, 'format' => 'webp', 'quality' => 88]);
             }
 
             return $thumbs;

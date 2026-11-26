@@ -517,6 +517,23 @@ $mMenuMinGap: 4.5rem;
                     }
                 }
 
+                // Without images: like the Reisen/Mitgliedschaft box
+                &.exhibition-wrapper--no-image .exhibition-info {
+                    gap: 1.25em;
+                    .exhibition__label {
+                        margin-bottom: $mBlockSpacing;
+                    }
+                    .exhibition__details {
+                        flex-wrap: nowrap;
+                        .exhibition__names {
+                            width: auto;
+                        }
+                        .exhibition__link {
+                            padding-top: $mBlockSpacing;
+                        }
+                    }
+                }
+
                 // One image across the full width
                 .exhibition-gallery {
                     margin-top: $mGap;

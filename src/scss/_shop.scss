@@ -355,6 +355,11 @@ body.edition {
             .shop-item-page__description {
                 @include sansserif;
 
+                // Paragraphs and lists apart, as in the Panel's editor
+                > :is(p, ul) + :is(p, ul) {
+                    margin-top: 1em;
+                }
+
                 // Headings from imported texts look like the rest
                 h1,
                 h2,

@@ -1,9 +1,10 @@
 <?php
 $category = t('ui.exhibitions');
 $previewHeading = $exhiClass === 'archive' ? t('ui.from_archives') : t('ui.exhibition_preview');
+$noImage = $exhibition->hideHomepageImages()->toBool();
 ?>
 
-<div data-category="<?= $category ?>" data-category-url="<?= page('ausstellungen')?->url() ?>" class="exhibition-wrapper exhibition-wrapper--<?= $exhiClass ?> home-item" style="--color: <?= $exhibition->color()->esc() ?>;">
+<div data-category="<?= $category ?>" data-category-url="<?= page('ausstellungen')?->url() ?>" class="exhibition-wrapper exhibition-wrapper--<?= $exhiClass ?><?= $noImage ? ' exhibition-wrapper--no-image' : '' ?> home-item" style="--color: <?= $exhibition->color()->esc() ?>;">
     <div class="inner-home-item">
     <a href="<?= $exhibition->url() ?>" class="exhibition-info exhibition-info--<?= $exhiClass ?>">
         <p class="exhibition__label exhibition__label--<?= $exhiClass ?>"><?= $previewHeading ?></p>
@@ -41,7 +42,7 @@ $previewHeading = $exhiClass === 'archive' ? t('ui.from_archives') : t('ui.exhib
     $images = $selectedHomepageImages->isNotEmpty()
         ? $selectedHomepageImages
         : $exhibition->galerie()->toFiles()->limit(3);
-    if ($exhibition->hideHomepageImages()->toBool()) {
+    if ($noImage) {
         $images = $images->limit(0);
     }
     $imageCount = max(1, min(3, $images->count()));

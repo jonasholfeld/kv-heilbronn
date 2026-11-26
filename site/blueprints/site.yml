@@ -81,17 +81,15 @@ tabs:
                     editionHeadline:
                         label: Edition
                         type: headline
-                    editionItem:
-                        label: Gezeigte Edition
-                        type: select
+                    editionItems:
+                        label: Editionen für die Startseite
+                        type: pages
                         width: 2/3
                         translate: false
-                        help: Leer gelassen erscheint auf der Startseite keine Edition.
-                        options:
-                            type: query
-                            query: site.find('shop').children.filterBy('template', 'edition')
-                            text: '{{ page.title }}'
-                            value: '{{ page.id }}'
+                        help: Bei jedem Laden der Startseite wird zufällig eine davon gezeigt. Leer gelassen erscheint auf der Startseite keine Edition.
+                        query: site.find('shop').children.filterBy('template', 'edition')
+                        subpages: false
+                        multiple: true
                     editionLine:
                         type: line
 
@@ -101,17 +99,15 @@ tabs:
                     katalogHeadline:
                         label: Katalog
                         type: headline
-                    katalogItem:
-                        label: Gezeigter Katalog
-                        type: select
+                    katalogItems:
+                        label: Kataloge für die Startseite
+                        type: pages
                         width: 2/3
                         translate: false
-                        help: Leer gelassen erscheint auf der Startseite kein Katalog.
-                        options:
-                            type: query
-                            query: site.find('shop').children.filterBy('template', 'katalog')
-                            text: '{{ page.title }}'
-                            value: '{{ page.id }}'
+                        help: Bei jedem Laden der Startseite wird zufällig einer davon gezeigt. Leer gelassen erscheint auf der Startseite kein Katalog.
+                        query: site.find('shop').children.filterBy('template', 'katalog')
+                        subpages: false
+                        multiple: true
 
     navigation:
         label: Menü

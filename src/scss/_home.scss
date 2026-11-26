@@ -129,6 +129,33 @@ $homeGalleryGap: 1rem;
             }
         }
 
+        // Without images (Panel toggle): a tall box like Reisen/Mitgliedschaft,
+        // the link below the names and dates
+        &.exhibition-wrapper--no-image .exhibition-info {
+            gap: 0;
+
+            .exhibition__label {
+                margin-bottom: $horizontalMargin;
+            }
+
+            .exhibition__details {
+                flex-wrap: wrap;
+                justify-content: flex-start;
+                align-items: start;
+
+                .exhibition__names {
+                    width: calc(100% / 3);
+                }
+
+                .exhibition__link {
+                    width: 100%;
+                    padding-top: 5rem;
+                    text-decoration: underline;
+                    text-underline-offset: 0.1em;
+                }
+            }
+        }
+
         &__label-wrapper {
             margin-left: calc($sideWidth + $generalPadding);
             padding: $generalPadding 0;
