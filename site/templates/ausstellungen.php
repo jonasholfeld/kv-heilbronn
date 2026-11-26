@@ -15,9 +15,10 @@ $getEffectiveStartDate = function ($item, $format = 'Y-m-d') {
 $vorschau = $all->filter(fn ($item) => ($item->startdatum()->toDate('Y-m-d') ?? '') > $now)
   ->sortBy('startdatum', 'asc');
 
-$aktuell = $all->filter(function ($item) use ($now, $getEffectiveEndDate) {
+$aktuell = $all->filter(function ($item) use ($now, $getEffectiveStartDate, $getEffectiveEndDate) {
+  $start = $getEffectiveStartDate($item);
   $end = $getEffectiveEndDate($item);
-  return $end && $end >= $now;
+  return $start && $end && $start <= $now && $end >= $now;
 });
 
 $aktuellItems = $aktuell->values();

@@ -41,11 +41,14 @@ $previewHeading = $exhiClass === 'archive' ? t('ui.from_archives') : t('ui.exhib
     $images = $selectedHomepageImages->isNotEmpty()
         ? $selectedHomepageImages
         : $exhibition->galerie()->toFiles()->limit(3);
+    if ($exhibition->hideHomepageImages()->toBool()) {
+        $images = $images->limit(0);
+    }
     $imageCount = max(1, min(3, $images->count()));
     $singleOrientationClass = '';
     if ($images->count() === 1) {
         $singleImage = $images->first();
-        if ($singleImage && $singleImage->isPortrait()) {
+        if ($singleImage && ($singleImage->isPortrait() || $singleImage->isSquare())) {
             $singleOrientationClass = ' exhibition-gallery--single-portrait';
         } elseif ($singleImage && $singleImage->isLandscape()) {
             $singleOrientationClass = ' exhibition-gallery--single-landscape';

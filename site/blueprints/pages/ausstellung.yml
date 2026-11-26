@@ -109,11 +109,22 @@ tabs:
                     homepageImages:
                         label: Bilder auf der Startseite
                         type: files
-                        help: Maximal 3 Bilder, bei Querformaten nur eins. Sind keine Bilder ausgewählt, werden die ersten 3 Bilder der Galerie verwendet.
+                        help: Maximal 3 Bilder, bei Querformaten nur eins (quadratische Bilder zählen wie Hochformate). Sind keine Bilder ausgewählt, werden die ersten 3 Bilder der Galerie verwendet.
                         max: 3
                         translate: false
                         uploads:
                             template: default
+                        when:
+                            hideHomepageImages: false
+                    hideHomepageImages:
+                        label: Auf der Startseite ohne Bild anzeigen
+                        type: toggle
+                        default: false
+                        text:
+                            - Mit Bild
+                            - Ohne Bild
+                        help: Zum Beispiel, wenn noch kein gutes Bildmaterial vorhanden ist. Dann erscheint nur die Ankündigung.
+                        translate: false
             logosLinks:
                 width: 1/2
                 fields:

@@ -20,16 +20,19 @@ if ($ausstellungen) {
   }
 }
 
+usort($futureEvents, fn ($a, $b) => strcmp($a->startdatum()->toDate('Y-m-d'), $b->startdatum()->toDate('Y-m-d')));
+
+// Order: current, then preview. Without a preview, an archive exhibition fills the gap.
 $archiveFallbackExhibition = null;
-if (($currentExhibition === null || empty($futureEvents)) && !empty($archiveEvents)) {
+if (empty($futureEvents) && !empty($archiveEvents)) {
   $archiveFallbackExhibition = $archiveEvents[array_rand($archiveEvents)];
 }
 
 $initialHeaderColor = null;
-if (!empty($futureEvents)) {
-  $initialHeaderColor = $futureEvents[0]->color()->value();
-} elseif ($currentExhibition) {
+if ($currentExhibition) {
   $initialHeaderColor = $currentExhibition->color()->value();
+} elseif (!empty($futureEvents)) {
+  $initialHeaderColor = $futureEvents[0]->color()->value();
 } elseif ($archiveFallbackExhibition) {
   $initialHeaderColor = $archiveFallbackExhibition->color()->value();
 }
@@ -54,14 +57,13 @@ $termineItems = $terminePage
     <?= snippet('exhibitionpreview', ['exhibition' => $currentExhibition, 'exhiClass' => 'current', 'exhiLabel' => t('ui.current')]) ?>
   <?php endif ?>
 
-  <?php // In the order of the menu: the exhibitions first ?>
-  <?php if ($archiveFallbackExhibition): ?>
-    <?= snippet('exhibitionpreview', ['exhibition' => $archiveFallbackExhibition, 'exhiClass' => 'archive', 'exhiLabel' => t('ui.archive')]) ?>
-  <?php endif ?>
-
   <?php foreach ($futureEvents as $futureEvent): ?>
     <?= snippet('exhibitionpreview', ['exhibition' => $futureEvent, 'exhiClass' => 'future', 'exhiLabel' => t('ui.preview')]) ?>
   <?php endforeach ?>
+
+  <?php if ($archiveFallbackExhibition): ?>
+    <?= snippet('exhibitionpreview', ['exhibition' => $archiveFallbackExhibition, 'exhiClass' => 'archive', 'exhiLabel' => t('ui.archive')]) ?>
+  <?php endif ?>
 
   <?php if (!(count($termineItems) === 0)): ?>
     <?= snippet('terminepreview', ['termineItems' => $termineItems, 'termineColor' => $termineColor]) ?>
