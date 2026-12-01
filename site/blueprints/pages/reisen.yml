@@ -14,9 +14,9 @@ tabs:
                 type: fields
                 fields:
                     color:
-                        label: Farbe der Seite
+                        label: Farbe der Reisen-Box
                         type: color
-                        help: Hintergrund der Seite Reisen und der Reisen-Box auf der Startseite.
+                        help: Farbe der Reisen-Box auf der Startseite. Die Seite Reisen selbst ist wie Ausstellungen und Shop grau.
                         translate: false
                         width: 1/3
                     kunstreisecolor:

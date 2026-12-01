@@ -1,4 +1,6 @@
-<?php snippet('head') ?>
+<?php // Like Ausstellungen and Shop, the overview is in the menu's grey; the
+// page colour is only for the Reisen box on the homepage (Konzeption) ?>
+<?php snippet('head', ['colorPage' => '#dce0e3']) ?>
 <?php snippet('navi', ['includeSiteMenu' => false]) ?>
 
 <?php
