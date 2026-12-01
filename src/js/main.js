@@ -442,6 +442,14 @@ function initPage(signal) {
     const HEADER_MAX_WIDTH = 99 // rem
     const HEADER_MIN_WIDTH = 23.4 // rem
     const SVG_ASPECT_RATIO = 429.05 / 112 // viewBox width / height
+    const HEADER_MAX_BORDER = 0.7 // rem, the logo's frame when fully shrunk
+    // The scroll distance over which the logo shrinks equals how much its
+    // height drops, so its bottom edge moves exactly as fast as the content
+    // and the gap to the first box stays the same. The SVG is border-box, so
+    // its height is (width - 2 * border) / aspect + 2 * border.
+    const LOGO_SHRINK_DISTANCE = // rem
+        (HEADER_MAX_WIDTH - HEADER_MIN_WIDTH) / SVG_ASPECT_RATIO -
+        2 * HEADER_MAX_BORDER * (1 - 1 / SVG_ASPECT_RATIO)
     // The last home section gets a 15vw scroll-top-element buffer (see main.js
     // scroll-top-element height calc) plus 1vw of inner bottom padding, so its
     // real bounding box reaches 16vw further down than its visible content.
@@ -497,7 +505,7 @@ function initPage(signal) {
             }
             return
         }
-        const threshold = window.innerWidth * 0.182
+        const threshold = LOGO_SHRINK_DISTANCE * REM_IN_PX()
         const topProgress = Math.min(1, Math.max(0, window.scrollY / threshold))
         const bottomExpandProgress = getBottomExpandProgress()
 
@@ -521,7 +529,7 @@ function initPage(signal) {
             if (progress > 0) {
                 headerSvg.style.boxShadow = 'inset 0 0 0 1px var(--svgColor)'
             }
-            headerSvg.style.borderWidth = `${0.7 * progress}rem`
+            headerSvg.style.borderWidth = `${HEADER_MAX_BORDER * progress}rem`
             headerSvg.style.borderStyle = 'solid'
         }
 
