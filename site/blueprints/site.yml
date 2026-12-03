@@ -191,3 +191,20 @@ tabs:
                         type: text
                         translate: false
                         width: 1/4
+
+    settings:
+        label: Einstellungen
+        icon: cog
+        sections:
+            faviconSection:
+                type: fields
+                fields:
+                    favicon:
+                        label: Favicon
+                        type: files
+                        multiple: false
+                        translate: false
+                        uploads: favicon
+                        query: site.files.template('favicon')
+                        width: 1/2
+                        help: Das kleine Symbol im Browser-Tab. Am besten ein quadratisches PNG (mind. 512 × 512 px) oder SVG. Daraus werden automatisch die passenden Größen erzeugt.

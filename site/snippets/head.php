@@ -4,6 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= $page->isHomePage() ? $site->title()->or('Kunstverein Heilbronn')->esc() : $page->title()->esc() . ' | ' . $site->title()->or('Kunstverein Heilbronn')->esc() ?></title>
+  <?php if ($favicon = $site->favicon()->toFile()): ?>
+    <?php if ($favicon->extension() === 'svg' || $favicon->extension() === 'ico'): ?>
+  <link rel="icon" href="<?= $favicon->url() ?>"<?= $favicon->extension() === 'svg' ? ' type="image/svg+xml"' : '' ?>>
+    <?php else: ?>
+  <link rel="icon" type="image/png" sizes="32x32" href="<?= $favicon->crop(32, 32)->url() ?>">
+  <link rel="icon" type="image/png" sizes="192x192" href="<?= $favicon->crop(192, 192)->url() ?>">
+  <link rel="apple-touch-icon" sizes="180x180" href="<?= $favicon->crop(180, 180)->url() ?>">
+    <?php endif ?>
+  <?php endif ?>
   <?php snippet('vite', ['entry' => 'src/js/main.js']) ?>
 </head>
 <?php
