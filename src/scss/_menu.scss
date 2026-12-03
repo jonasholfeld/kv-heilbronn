@@ -110,7 +110,8 @@
         &--section {
             border-radius: 2rem;
         }
-        &:first-child {
+        // The group of the current page (navi.php, page-transitions.js)
+        &--current {
             border-radius: 2rem;
             &:hover {
                 border-radius: 0;
