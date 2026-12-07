@@ -1,6 +1,16 @@
 // Template-specific JS for the "ausstellung" page.
 // init() runs on every page view; listeners are removed when `signal` aborts.
 
+import { TEXT_MODE_STATE } from './page-transitions.js'
+
+// Remembers the mode in the current history entry (next to swup's own state)
+function rememberTextMode(on) {
+    window.history.replaceState(
+        { ...(window.history.state ?? {}), [TEXT_MODE_STATE]: on },
+        ''
+    )
+}
+
 export function init(signal) {
     const topInfoBox = document.querySelector(
         '.single-ausstellung-page__top-info-box'
@@ -190,6 +200,7 @@ export function init(signal) {
             // visibly resize while the new view fades in
             document.body.classList.add('is-mode-swapping')
             document.body.classList.toggle('text-mode', on)
+            rememberTextMode(on)
             window.scrollTo(0, 0)
             document.documentElement.scrollTop = 0
             document.body.scrollTop = 0
@@ -251,6 +262,12 @@ export function init(signal) {
     }
 
     const toggleTextModeJs = document.querySelector('.toggle-text-mode-js')
+
+    // Page loaded anew (reload, or back without swup): the mode it was left in
+    const rememberedTextMode = window.history.state?.[TEXT_MODE_STATE]
+    if (toggleTextModeJs && typeof rememberedTextMode === 'boolean') {
+        document.body.classList.toggle('text-mode', rememberedTextMode)
+    }
 
     if (toggleTextModeJs) {
         toggleTextModeJs.addEventListener('click', () => setTextMode(true))

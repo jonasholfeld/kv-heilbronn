@@ -4,10 +4,13 @@
     "src": "src/fonts/AkzidenzGrotesk.woff2"
   },
   "src/js/ausstellung.js": {
-    "file": "assets/ausstellung-uxnZrN5S.js",
+    "file": "assets/ausstellung-hd3IXLNw.js",
     "name": "ausstellung",
     "src": "src/js/ausstellung.js",
-    "isDynamicEntry": true
+    "isDynamicEntry": true,
+    "imports": [
+      "src/js/main.js"
+    ]
   },
   "src/js/form-overlay.js": {
     "file": "assets/form-overlay-D6FtM1yI.js",
@@ -22,7 +25,7 @@
     "isDynamicEntry": true
   },
   "src/js/main.js": {
-    "file": "assets/main-D8_aC4Ie.js",
+    "file": "assets/main-CRQme2ox.js",
     "name": "main",
     "src": "src/js/main.js",
     "isEntry": true,

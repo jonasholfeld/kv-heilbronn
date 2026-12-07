@@ -27,6 +27,9 @@ const isMenuOpen = () =>
 
 // Swapped on its own when searching on the search page
 const SEARCH_RESULTS = '#suche-results'
+// Text or image mode of an exhibition, kept in its history entry (set in
+// ausstellung.js) so going back shows the mode the page was left in
+export const TEXT_MODE_STATE = 'kvTextMode'
 
 // Everything in the incoming content except the small sidebar
 const HANDOFF_FADE_SELECTOR =
@@ -370,6 +373,16 @@ export function setupPageTransitions({ onBeforeSwap, onAfterSwap }) {
         onBeforeSwap()
         if (visit.to.document) {
             syncPersistentChrome(visit.to.document, visit.meta.menuHandoff)
+            // Back/forward to an exhibition: the mode it was left in (the
+            // server renders the image mode)
+            const textMode = window.history.state?.[TEXT_MODE_STATE]
+            if (
+                visit.history.popstate &&
+                typeof textMode === 'boolean' &&
+                visit.to.document.querySelector('.toggle-text-mode-js')
+            ) {
+                document.body.classList.toggle('text-mode', textMode)
+            }
         }
     })
 
