@@ -41,6 +41,8 @@ tabs:
                     mitgliedschaftText:
                         label: Text
                         type: writer
+                        toolbar:
+                            inline: false
                         nodes:
                             - paragraph
                             - bulletList
@@ -67,6 +69,8 @@ tabs:
                     reisenText:
                         label: Text
                         type: writer
+                        toolbar:
+                            inline: false
                         nodes:
                             - paragraph
                             - bulletList

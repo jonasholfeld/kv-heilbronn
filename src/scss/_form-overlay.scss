@@ -70,6 +70,7 @@ body.reise .single-reise-page__buttons-wrapper-outer .reise-form-open {
     min-width: 0;
     height: calc(100vh - 2 * #{$generalPadding});
     overflow-y: auto;
+    overscroll-behavior: none;
     padding: 0 0.7rem 3rem;
     background-color: white;
     font-size: 1rem;
@@ -215,6 +216,11 @@ body.reise .single-reise-page__buttons-wrapper-outer .reise-form-open {
         // The privacy consent keeps some distance to the last field
         &:has(> .kv-form__consent) {
             margin-top: 0.65rem;
+        }
+
+        // Only one edition left and no hint: just the hidden selection
+        &:has(> input[type='hidden']:only-child) {
+            display: none;
         }
     }
 
@@ -482,6 +488,7 @@ body.reise .single-reise-page__buttons-wrapper-outer .reise-form-open {
             textarea {
                 height: 7rem;
                 overflow-y: auto;
+                overscroll-behavior: none;
             }
         }
 

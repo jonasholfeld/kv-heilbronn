@@ -53,6 +53,21 @@ function isOldEnough(date, years) {
 }
 
 // Keeps only the allowed characters and the caret where it was
+// IBAN while typing: only letters and digits, upper case, a space after every
+// four characters; the cursor stays behind the same character
+function formatIban(input) {
+    const raw = input.value.replace(/[^A-Za-z0-9]/g, '').toUpperCase()
+    const formatted = raw.replace(/(.{4})(?=.)/g, '$1 ')
+    if (formatted === input.value) return
+    const charsBefore = input.value
+        .slice(0, input.selectionStart)
+        .replace(/[^A-Za-z0-9]/g, '').length
+    // Position after the same number of characters, plus the spaces before it
+    const position = charsBefore + Math.max(0, Math.floor((charsBefore - 1) / 4))
+    input.value = formatted
+    input.setSelectionRange(position, position)
+}
+
 function filterInput(input, disallowed, transform = (value) => value) {
     const cleaned = transform(input.value.replace(disallowed, ''))
     if (cleaned === input.value) return
@@ -153,13 +168,39 @@ function setupValidation(form, signal) {
             )
         }
 
+        // IBAN: deleting next to a formatting space removes the character
+        // behind it (the space alone would come right back)
+        if (type === 'iban') {
+            input.addEventListener(
+                'beforeinput',
+                (event) => {
+                    const { selectionStart: start, selectionEnd: end, value } = input
+                    if (start !== end) return
+                    let from = null
+                    if (event.inputType === 'deleteContentBackward' && value[start - 1] === ' ') {
+                        from = start - 2
+                    }
+                    if (event.inputType === 'deleteContentForward' && value[start] === ' ') {
+                        from = start + 1
+                    }
+                    if (from === null || from < 0 || from >= value.length) return
+                    event.preventDefault()
+                    input.value = value.slice(0, from) + value.slice(from + 1)
+                    input.setSelectionRange(from, from)
+                    input.dispatchEvent(new Event('input', { bubbles: true }))
+                },
+                { signal }
+            )
+        }
+
         let timer = null
         input.addEventListener(
             'input',
             () => {
                 if (type === 'tel') filterInput(input, TEL_DISALLOWED)
                 if (type === 'number') filterInput(input, NUMBER_DISALLOWED)
-                if (type === 'iban' || type === 'bic') {
+                if (type === 'iban') formatIban(input)
+                if (type === 'bic') {
                     filterInput(input, IBAN_DISALLOWED, (value) => value.toUpperCase())
                 }
                 clearTimeout(timer)

@@ -112,6 +112,7 @@ body.suche {
             .scroll-container {
                 height: 100%;
                 overflow-y: scroll;
+                overscroll-behavior: none;
             }
         }
 

@@ -164,6 +164,7 @@ body.ausstellungen {
                 gap: 0.2rem;
                 max-height: calc(100vh - 17rem);
                 overflow-y: auto;
+                overscroll-behavior: none;
                 border: none;
                 transform-origin: top center;
                 transform: scaleY(0);
@@ -182,6 +183,7 @@ body.ausstellungen {
                     padding: $innerBoxPadding;
                     max-height: calc(100vh - 17rem);
                     overflow-y: auto;
+                    overscroll-behavior: none;
                     pointer-events: all;
                 }
             }
@@ -241,6 +243,7 @@ body.ausstellungen {
             .scroll-container {
                 height: calc(100vh - 1rem);
                 overflow: auto;
+                overscroll-behavior: none;
                 padding-bottom: $generalPadding;
             }
 

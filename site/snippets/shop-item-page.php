@@ -5,6 +5,13 @@
 $form       = $page->intendedTemplate()->name() === 'katalog' ? 'katalog' : 'edition';
 $formResult = $page->formResult($form);
 $orderLabel = kvFormConfig($form)?->formularOeffnen()->or(t('ui.order'))->value() ?? t('ui.order');
+
+// The exhibition that links this edition/catalogue (its fields „Zugehöriger
+// Katalog“ / „Zugehörige Edition“); with several the latest one
+$exhibition = page('ausstellungen')?->children()->listed()
+    ->filter(fn ($item) => $item->{$form}()->toPage()?->is($page) === true)
+    ->sortBy('startdatum', 'desc')
+    ->first();
 ?>
 
 <main class="shop-item-page shop-item-page--<?= $form ?><?= $formResult ? ' is-form-open' : '' ?>" data-form-host style="--color: <?= $page->color()->or('#000000') ?>">
@@ -26,10 +33,17 @@ $orderLabel = kvFormConfig($form)?->formularOeffnen()->or(t('ui.order'))->value(
             </div>
             <div class="shop-item-page__order">
                 <button class="bestellen-btn" type="button" data-form-open><?= esc($orderLabel) ?></button>
+                <?php if ($exhibition): ?>
+                    <?php // Mobile only: the button bar below is hidden there ?>
+                    <a class="shop-item-page__exhibition-link shop-item-page__exhibition-link--mobile" href="<?= $exhibition->url() ?>"><?= t('ui.exhibition') ?></a>
+                <?php endif ?>
             </div>
         </div>
         <div class="shop-item-buttons-wrapper">
             <a class="schließen-btn" href="<?= page('shop')->url() ?>"><?= t('ui.shop') ?></a>
+            <?php if ($exhibition): ?>
+                <a class="shop-item-page__exhibition-link" href="<?= $exhibition->url() ?>"><?= t('ui.exhibition') ?></a>
+            <?php endif ?>
         </div>
     </div>
     <div class="shop-item-page__left">

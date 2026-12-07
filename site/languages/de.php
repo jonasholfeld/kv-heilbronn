@@ -20,6 +20,7 @@ return [
     'ui.archive' => 'Archiv',
     'ui.current' => 'Aktuell',
     'ui.exhibition_preview' => 'Ausstellungsvorschau',
+    'ui.current_exhibition' => 'Aktuelle Ausstellung',
     'ui.from_archives' => 'Aus dem Archiv',
     'ui.more_information' => 'Mehr Information',
     'ui.opening' => 'Eröffnung',

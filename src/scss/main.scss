@@ -1,6 +1,9 @@
 html {
     font-size: 1vw;
     padding: 0 !important;
+    // No rubber band past the top/bottom (it shows a white bar); the inner
+    // scroll containers set the same
+    overscroll-behavior: none;
     /* Hide scrollbars but keep scroll functionality */
     scrollbar-width: none; /* Firefox */
     -ms-overflow-style: none; /* IE and Edge */
@@ -161,6 +164,7 @@ a[href^='tel:'] {
 body {
     color: black;
     margin: 0;
+    overscroll-behavior: none;
     min-height: 100vh;
     background: white;
     padding: $generalPadding;

@@ -7,6 +7,8 @@ wysiwyg: true
 fields:
     text:
         type: writer
+        toolbar:
+            inline: false
         label: Text
         inline: true
         help: Ein Link (z. B. zur Datenschutzerklärung oder Satzung) kann über das Link-Werkzeug gesetzt werden.

@@ -1,6 +1,10 @@
 <?php
 $category = t('ui.exhibitions');
-$previewHeading = $exhiClass === 'archive' ? t('ui.from_archives') : t('ui.exhibition_preview');
+$previewHeading = match ($exhiClass) {
+    'archive' => t('ui.from_archives'),
+    'current' => t('ui.current_exhibition'),
+    default   => t('ui.exhibition_preview'),
+};
 $noImage = $exhibition->hideHomepageImages()->toBool();
 ?>
 

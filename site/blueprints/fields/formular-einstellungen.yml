@@ -13,6 +13,8 @@ fields:
         label: Beschriftung des Absende-Buttons
     formularIntro:
         type: writer
+        toolbar:
+            inline: false
         nodes:
             - paragraph
             - bulletList
@@ -29,12 +31,16 @@ fields:
         translate: false
     formularErfolg:
         type: writer
+        toolbar:
+            inline: false
         nodes:
             - paragraph
             - bulletList
         label: Meldung nach erfolgreichem Absenden
     formularFehler:
         type: writer
+        toolbar:
+            inline: false
         nodes:
             - paragraph
             - bulletList
@@ -47,6 +53,8 @@ fields:
         label: Betreff der Bestätigungs-E-Mail
     bestaetigungText:
         type: writer
+        toolbar:
+            inline: false
         nodes:
             - paragraph
             - bulletList

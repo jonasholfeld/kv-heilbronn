@@ -22,6 +22,8 @@ tabs:
             impressum:
                 label: Impressum
                 type: writer
+                toolbar:
+                    inline: false
                 nodes:
                     - paragraph
                     - bulletList
@@ -29,6 +31,8 @@ tabs:
             datenschutz:
                 label: Datenschutz
                 type: writer
+                toolbar:
+                    inline: false
                 nodes:
                     - paragraph
                     - bulletList

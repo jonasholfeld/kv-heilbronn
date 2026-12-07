@@ -95,6 +95,7 @@ body.reisen {
             .scroll-container {
                 max-height: calc(100vh - 1rem);
                 overflow: scroll;
+                overscroll-behavior: none;
                 padding-bottom: $generalPadding;
             }
 

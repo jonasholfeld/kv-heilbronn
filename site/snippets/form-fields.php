@@ -27,32 +27,35 @@ foreach ($blocks as $block):
     </div>
 
 <?php elseif ($type === 'form-editions'): ?>
-    <?php $images = $page->orderImages() ?>
+    <?php $editions = $page->orderEditions() ?>
     <div class="kv-form__item">
-        <?php if ($images->isNotEmpty()): ?>
+        <?php if (count($editions) === 1): ?>
+            <?php // Only one edition left: nothing to choose, it is ordered automatically ?>
+            <input type="hidden" name="<?= $name ?>[]" value="<?= esc($editions[0]['number'], 'attr') ?>">
+        <?php elseif (count($editions) > 1): ?>
             <fieldset class="kv-form__editions" data-label="<?= esc($label, 'attr') ?>" <?= $required ? 'data-required' : '' ?>>
                 <legend class="kv-form__visually-hidden"><?= esc($label) ?></legend>
                 <?php if ($block->text()->isNotEmpty()): ?>
                     <p class="kv-form__editions-text"><?= $block->text()->html() ?><?= $marker ?></p>
                 <?php endif ?>
                 <div class="kv-form__edition-list">
-                    <?php foreach ($images->values() as $index => $image): ?>
+                    <?php foreach ($editions as $edition): ?>
                         <label class="kv-form__edition">
-                            <input type="checkbox" name="<?= $name ?>[]" value="<?= $index + 1 ?>">
+                            <input type="checkbox" name="<?= $name ?>[]" value="<?= esc($edition['number'], 'attr') ?>">
                             <span class="kv-form__edition-image">
-                                <?php snippet('image', [
-                                    'file'  => $image,
-                                    'alt'   => $image->alt()->or($page->kuenstler())->value(),
-                                    // Three per row on mobile (see _mobile-forms.scss)
-                                    'sizes' => '(max-aspect-ratio: 4/5) 30vw, 15vw',
-                                ]) ?>
+                                <?php if ($edition['image']): ?>
+                                    <?php snippet('image', [
+                                        'file'  => $edition['image'],
+                                        'alt'   => $edition['image']->alt()->or($page->kuenstler())->value(),
+                                        // Three per row on mobile (see _mobile-forms.scss)
+                                        'sizes' => '(max-aspect-ratio: 4/5) 30vw, 15vw',
+                                    ]) ?>
+                                <?php endif ?>
                             </span>
                             <span class="kv-form__edition-number">
-                                #<?= $index + 1 ?>
+                                #<?= esc($edition['number']) ?>
                                 <?php // Mobile only: one edition at a time, the arrow shows the next (form-overlay.js) ?>
-                                <?php if ($images->count() > 1): ?>
-                                    <span class="kv-form__edition-next" aria-hidden="true" data-edition-next>→</span>
-                                <?php endif ?>
+                                <span class="kv-form__edition-next" aria-hidden="true" data-edition-next>→</span>
                             </span>
                         </label>
                     <?php endforeach ?>

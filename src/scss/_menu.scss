@@ -9,6 +9,7 @@
     background: white;
     z-index: 9;
     overflow-y: auto;
+    overscroll-behavior: none;
     margin-top: 7rem;
     // Hidden by default
     opacity: 0;

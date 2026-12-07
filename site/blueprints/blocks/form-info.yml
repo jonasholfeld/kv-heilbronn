@@ -6,6 +6,8 @@ wysiwyg: true
 fields:
     text:
         type: writer
+        toolbar:
+            inline: false
         nodes:
             - paragraph
             - bulletList

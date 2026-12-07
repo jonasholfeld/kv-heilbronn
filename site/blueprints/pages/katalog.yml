@@ -20,6 +20,8 @@ tabs:
                     beschreibung:
                         label: Beschreibung
                         type: writer
+                        toolbar:
+                            inline: false
                         nodes:
                             - paragraph
                             - bulletList

@@ -335,6 +335,20 @@
                 }
             }
 
+            .shop-item-page__right .shop-item-page__order {
+                display: flex;
+                flex-wrap: wrap;
+                gap: $mGap;
+
+                .shop-item-page__exhibition-link--mobile {
+                    @include bubble;
+                    @include mobileBubble;
+                    display: inline-block;
+                    background-color: var(--colorPage);
+                    text-decoration: none;
+                }
+            }
+
             // As specific as the desktop rule in _shop.scss
             .shop-item-page__right .shop-item-page__order .bestellen-btn {
                 @include bubble;

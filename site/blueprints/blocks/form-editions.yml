@@ -7,7 +7,7 @@ wysiwyg: true
 fields:
     info:
         type: info
-        text: Zeigt die Bilder aus der Galerie des Shop-Eintrags als auswählbare Editionsnummern ( 1, 2, …). Mehrfachauswahl ist möglich. Shop-Einträge ohne Galeriebilder zeigen diesen Bereich nicht.
+        text: Zeigt die „Kaufbaren Editionen“ des Shop-Eintrags (Tab Bestellung) als anklickbare Bilder mit Nummer. Mehrfachauswahl ist möglich. Bei nur einer Edition entfällt die Auswahl, sie wird automatisch bestellt; ohne kaufbare Editionen entfällt der Bereich.
     label:
         type: text
         label: Bezeichnung (für die E-Mail)

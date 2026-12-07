@@ -22,6 +22,8 @@ tabs:
             kontakt:
                 label: Kontakt
                 type: writer
+                toolbar:
+                    inline: false
                 nodes:
                     - paragraph
                     - bulletList
@@ -30,6 +32,8 @@ tabs:
             offnungszeiten:
                 label: Öffnungszeiten
                 type: writer
+                toolbar:
+                    inline: false
                 nodes:
                     - paragraph
                     - bulletList
@@ -38,6 +42,8 @@ tabs:
             anfahrt:
                 label: Anfahrt
                 type: writer
+                toolbar:
+                    inline: false
                 nodes:
                     - paragraph
                     - bulletList
@@ -45,6 +51,8 @@ tabs:
             ansprechpartner:
                 label: Ansprechpartner:innen
                 type: writer
+                toolbar:
+                    inline: false
                 nodes:
                     - paragraph
                     - bulletList

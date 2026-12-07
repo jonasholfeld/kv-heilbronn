@@ -5,6 +5,8 @@ preview: text
 fields:
     text:
         type: writer
+        toolbar:
+            inline: false
         nodes:
             - paragraph
             - bulletList

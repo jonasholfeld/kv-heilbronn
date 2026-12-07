@@ -206,14 +206,17 @@ function kvFormsValidate(Page $page, iterable $blocks, array $input, array $file
                 break;
 
             case 'form-editions':
-                $images = $page->orderImages()->values();
-                if (count($images) === 0) {
+                $editions = $page->orderEditions();
+                if (count($editions) === 0) {
                     break;
                 }
-                $numbers = array_values(array_unique(array_map('intval', (array)($value ?? []))));
-                sort($numbers);
+                $available = array_column($editions, 'image', 'number');
+                $numbers   = array_values(array_unique(array_map(
+                    fn ($number) => trim((string)$number),
+                    array_filter((array)($value ?? []), 'is_scalar')
+                )));
                 foreach ($numbers as $number) {
-                    if ($number < 1 || $number > count($images)) {
+                    if (!array_key_exists($number, $available)) {
                         $error('ui.order_error_invalid');
                         continue 3;
                     }
@@ -224,11 +227,13 @@ function kvFormsValidate(Page $page, iterable $blocks, array $input, array $file
                     }
                     break;
                 }
+                // In the order of the list
+                $numbers = array_values(array_intersect(array_keys($available), $numbers));
                 $filled++;
                 $order['lines'][] = [
                     'label' => $label,
                     'value' => implode(', ', array_map(
-                        fn ($number) => '#' . $number . ' (' . $images[$number - 1]->filename() . ')',
+                        fn ($number) => '#' . $number . ($available[$number] ? ' (' . $available[$number]->filename() . ')' : ''),
                         $numbers
                     )),
                 ];
@@ -523,9 +528,22 @@ App::plugin('kv/forms', [
         },
     ],
     'pageMethods' => [
-        // Shop: gallery images, shown as the selectable edition numbers #1, #2, …
-        'orderImages' => function () {
-            return $this->galerie()->toFiles()->filterBy('type', 'image');
+        // Shop: the editions that can still be bought (tab „Bestellung“), each
+        // with its number and image; separate from the gallery, so sold ones
+        // can be removed from the form while the gallery stays complete
+        'orderEditions' => function (): array {
+            $editions = [];
+            foreach ($this->editionen()->toStructure() as $entry) {
+                $number = trim($entry->nummer()->value() ?? '');
+                if ($number === '' || isset($editions[$number])) {
+                    continue;
+                }
+                $editions[$number] = [
+                    'number' => $number,
+                    'image'  => $entry->bild()->toFile(),
+                ];
+            }
+            return array_values($editions);
         },
         // Shop: `beschreibung` without its empty spacer paragraphs
         'orderDescription' => function (): string {

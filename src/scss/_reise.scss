@@ -164,6 +164,7 @@ body.reise {
             .scroll-container {
                 height: calc(100vh - 2 * #{$generalPadding});
                 overflow: scroll;
+                overscroll-behavior: none;
                 display: flex;
                 flex-direction: column;
             }
@@ -285,6 +286,7 @@ body.reise {
             flex: 0 0 50%;
             height: calc(100vh - 2 * #{$generalPadding});
             overflow-y: scroll;
+            overscroll-behavior: none;
             display: flex;
             flex-direction: column;
             gap: $generalPadding;

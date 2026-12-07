@@ -20,6 +20,8 @@ tabs:
                     beschreibung:
                         label: Beschreibung
                         type: writer
+                        toolbar:
+                            inline: false
                         nodes:
                             - paragraph
                             - bulletList
@@ -55,7 +57,7 @@ tabs:
                 store: id
                 layout: cards
                 size: medium
-                help: Das erste Bild erscheint im Shop und auf der Startseite. Im Bestellformular werden die Bilder als Editionsnummern 1, 2, … zur Auswahl angeboten. Bitte bei jedem Bild Alt-Text und Credits ausfüllen (auf das Bild klicken).
+                help: Das erste Bild erscheint im Shop und auf der Startseite. Die Galerie ist die Ansicht der Edition; was im Bestellformular zur Auswahl steht, wird im Tab „Bestellung“ unter „Kaufbare Editionen“ festgelegt. Bitte bei jedem Bild Alt-Text und Credits ausfüllen (auf das Bild klicken).
                 translate: false
                 uploads:
                     template: default
@@ -64,6 +66,33 @@ tabs:
         label: Bestellung
         icon: cart
         fields:
+            editionen:
+                label: Kaufbare Editionen
+                type: structure
+                translate: false
+                help: Stehen im Bestellformular zur Auswahl. Verkaufte Editionen hier löschen – in der Galerie bleiben sie sichtbar. Gibt es nur noch eine, wird sie ohne Auswahl automatisch bestellt.
+                columns:
+                    bild:
+                        width: 1/6
+                    nummer:
+                        width: 5/6
+                fields:
+                    nummer:
+                        label: Nummer
+                        type: text
+                        required: true
+                        width: 1/3
+                        help: Erscheint als „#3“ im Formular und in der E-Mail.
+                    bild:
+                        label: Bild
+                        type: files
+                        required: true
+                        multiple: false
+                        query: page.images
+                        layout: cards
+                        width: 2/3
+                        uploads:
+                            template: default
             preise:
                 label: Preisoptionen
                 type: structure
@@ -76,7 +105,9 @@ tabs:
             bestellHinweis:
                 label: Hinweis im Bestellformular
                 type: writer
+                toolbar:
+                    inline: false
                 nodes:
                     - paragraph
                     - bulletList
-                help: Wird unter den Editionsbildern angezeigt, z. B. welche Nummern bereits verkauft sind.
+                help: Wird unter den Editionsbildern im Bestellformular angezeigt.

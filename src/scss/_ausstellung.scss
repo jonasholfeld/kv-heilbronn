@@ -324,6 +324,7 @@ body.ausstellung {
                 flex: 0 0 42rem;
                 height: calc(100vh - 2 * #{$generalPadding});
                 overflow: scroll;
+                overscroll-behavior: none;
                 transition:
                     margin-left 0.3s ease,
                     flex 0.3s ease;
@@ -333,6 +334,7 @@ body.ausstellung {
                     .scroll-container {
                         height: calc(100vh - 4.3rem);
                         overflow: scroll;
+                        overscroll-behavior: none;
                         // A white strip at the top that the text scrolls
                         // under, as in the image column; the first block
                         // gives up the same space. Undone on mobile.
@@ -520,6 +522,7 @@ body.ausstellung {
                 .scroll-container {
                     height: calc(100vh - 4 * #{$generalPadding});
                     overflow: scroll;
+                    overscroll-behavior: none;
                 }
                 .single-ausstellung-page__images-wrapper__image {
                     margin-bottom: $generalPadding;
