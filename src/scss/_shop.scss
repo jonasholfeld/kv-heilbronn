@@ -335,6 +335,10 @@ body.edition {
                 width: 100%;
                 height: calc(100vh - 4.4rem);
                 margin-bottom: $generalPadding;
+                // Long descriptions scroll inside the box, as on Ausstellungen
+                // and Reisen
+                overflow-y: auto;
+                overscroll-behavior: none;
             }
 
             .shop-item-buttons-wrapper {

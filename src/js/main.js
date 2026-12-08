@@ -1,6 +1,7 @@
 import '../scss/main.scss'
 import { setupPageTransitions } from './page-transitions.js'
 import { setupLinkUnderlines, setupLinkMarkers } from './link-underline.js'
+import { keepScrollPosition } from './scroll-memory.js'
 
 // Old function
 requestAnimationFrame(() => {
@@ -1429,6 +1430,67 @@ function initPage(signal) {
         })
 
         applyFilter()
+
+        // Coming back from an exhibition: the list as it was left, with the
+        // open row, the filter and the scroll position (the window on
+        // mobile, the list on desktop)
+        const openPanelKinds = () =>
+            filterToggleButtons
+                .filter((button) => button.getAttribute('aria-expanded') === 'true')
+                .map((button) => button.getAttribute('data-filter-toggle'))
+
+        keepScrollPosition({
+            containers: [
+                ...document.querySelectorAll('.ausstellungen-content .scroll-container'),
+            ],
+            signal,
+            getState: () => ({
+                openRow: rows.findIndex((row) => row.classList.contains('is-open')),
+                filters: [
+                    ...document.querySelectorAll('[data-filter-value].is-selected'),
+                ].map((button) => [
+                    button.getAttribute('data-filter-value'),
+                    button.getAttribute('data-filter-key'),
+                ]),
+                panelsOpen: filterPanels?.classList.contains('is-open') ?? false,
+                openPanels: openPanelKinds(),
+            }),
+            setState: ({ openRow, filters = [], panelsOpen, openPanels = [] }) => {
+                filters.forEach(([kind, key]) => {
+                    const button = [
+                        ...document.querySelectorAll(`[data-filter-value="${kind}"]`),
+                    ].find((option) => option.getAttribute('data-filter-key') === key)
+                    if (button && !button.classList.contains('is-selected')) {
+                        handleOptionClick(button)
+                    }
+                })
+                setFilterPanelsOpen(!!panelsOpen)
+                filterToggleButtons.forEach((button) => {
+                    const kind = button.getAttribute('data-filter-toggle')
+                    const open = openPanels.includes(kind)
+                    document
+                        .querySelector(`[data-filter-options="${kind}"]`)
+                        ?.classList.toggle('is-open', open)
+                    button.setAttribute('aria-expanded', String(open))
+                })
+
+                // Opened without the animation
+                const row = rows[openRow]
+                const body = row?.querySelector('.ausstellungen-row-body')
+                if (!row || !body) return
+                loadDeferredImages(body)
+                row.classList.add('is-open')
+                row.querySelector('.ausstellungen-row-header')
+                    ?.setAttribute('aria-expanded', 'true')
+            },
+        })
+    }
+
+    // Coming back from a trip: where the list was left (the window on
+    // mobile, the list on desktop)
+    const reisenList = document.querySelector('.reisen-content .scroll-container')
+    if (reisenList) {
+        keepScrollPosition({ containers: [reisenList], signal })
     }
 
     // ── Homepage overlay ──────────────────────────────────────────────────────────
