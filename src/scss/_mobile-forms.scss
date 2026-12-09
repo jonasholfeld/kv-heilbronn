@@ -43,7 +43,7 @@ $mFieldPadding: 3.6rem;
         padding: 0;
         background-color: transparent;
         font-size: calc($mBubbleFontSize * var(--zoom, 1));
-        line-height: 1.3;
+        line-height: $mLineHeight;
 
         &__header {
             position: sticky;
@@ -96,7 +96,7 @@ $mFieldPadding: 3.6rem;
                 p {
                     display: inline;
                     padding: 0;
-                    line-height: 1.3;
+                    line-height: $mLineHeight;
 
                     &::before {
                         display: none;
@@ -169,7 +169,7 @@ $mFieldPadding: 3.6rem;
         // ── Texts between the fields ────────────────────────────────────────
         &__info {
             padding: 0 $mFieldPadding;
-            line-height: 1.3;
+            line-height: $mLineHeight;
 
             // Consent circle + gap
             .kv-form__footnote {
@@ -337,7 +337,7 @@ $mFieldPadding: 3.6rem;
         // ── Consent: the circle is the checkbox ─────────────────────────────
         &__consent {
             gap: 2.4rem;
-            line-height: 1.3;
+            line-height: $mLineHeight;
 
             input {
                 flex: 0 0 $mMarkerSize;
@@ -348,7 +348,7 @@ $mFieldPadding: 3.6rem;
         }
 
         &__error {
-            line-height: 1.3;
+            line-height: $mLineHeight;
         }
 
         &__submit {

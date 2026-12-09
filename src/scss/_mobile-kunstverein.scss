@@ -13,7 +13,7 @@ $mKunstvereinTopBox: calc(#{$mPadding} + #{$mBubbleHeight} + 2 * #{$mGap} + #{$m
         width: 100%;
         min-height: 0;
         font-size: calc($mFontSize * var(--zoom, 1));
-        line-height: 1.3;
+        line-height: $mLineHeight;
 
         // Menü with the page title centred over it
         .kunstverein-sidebar {
@@ -151,7 +151,7 @@ $mKunstvereinTopBox: calc(#{$mPadding} + #{$mBubbleHeight} + 2 * #{$mGap} + #{$m
                     background: none;
                     font: inherit;
                     font-size: calc($mFontSize * var(--zoom, 1));
-                    line-height: 1.3;
+                    line-height: $mLineHeight;
                     text-align: left;
                     text-transform: uppercase;
                     text-decoration: none;

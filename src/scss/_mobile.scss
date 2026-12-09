@@ -25,6 +25,8 @@ $mHeaderHeight: calc(
     #{$mPadding} + #{$mLogoHeight} + 2 * #{$mGap} + #{$mBubbleHeight} +
         #{$mGap}
 );
+// Running text, lists included (the pills keep 1.3 for their height)
+$mLineHeight: 1.2;
 $mEase: cubic-bezier(0.22, 1, 0.36, 1);
 // Menu: the gap between logo and Menü / Schliessen, also the least gap
 // between them and the groups and between the groups and the search link

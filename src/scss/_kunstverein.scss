@@ -185,7 +185,10 @@ body.kunstverein {
 
                     li {
                         position: relative;
-                        line-height: 1.3;
+                        // Mobile: the running text's line height
+                        @include desktop {
+                            line-height: 1.3;
+                        }
                         p {
                             margin: 0;
                         }

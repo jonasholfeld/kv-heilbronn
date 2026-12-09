@@ -83,7 +83,7 @@ $mOverlayVisitIndent: 5.5rem;
                 margin: 0;
                 padding-left: $mOverlayVisitIndent !important;
                 font-size: calc($mBubbleFontSize * var(--zoom, 1));
-                line-height: 1.3;
+                line-height: $mLineHeight;
                 letter-spacing: 0;
                 text-transform: uppercase;
 

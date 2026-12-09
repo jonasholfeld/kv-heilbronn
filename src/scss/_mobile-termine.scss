@@ -11,7 +11,7 @@
         height: auto;
         min-height: calc(100dvh - 2 * #{$mPadding});
         font-size: calc($mFontSize * var(--zoom, 1));
-        line-height: 1.3;
+        line-height: $mLineHeight;
 
         // Menü with the page title centred over it
         .termine-sidebar {
@@ -98,7 +98,7 @@
 
                     ul li p {
                         padding-left: $mMarkerIndent;
-                        line-height: 1.3;
+                        line-height: $mLineHeight;
                         &::before {
                             width: $mMarkerSize;
                             height: $mMarkerSize;
