@@ -151,7 +151,7 @@ body.suche {
                 margin-bottom: 1rem !important;
             }
 
-            // The dates centred in the card, whatever its width, the names
+            // The date column centred in the card, whatever its width, the names
             // in a narrower column on the left, the link on the right
             &__details {
                 display: grid;
@@ -169,10 +169,9 @@ body.suche {
                 max-width: 24rem;
             }
 
-            // The block is centred, its lines start at the same left edge
-            // (as wide as the longest line, e.g. date range over opening)
+            // Left-aligned in the centred column, so the dates of all
+            // results start on one line
             &__dates {
-                justify-self: center;
                 text-align: left;
             }
 
