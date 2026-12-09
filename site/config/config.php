@@ -85,7 +85,9 @@ return [
         'quality' => 78,
         // Widths for the `image` snippet
         'srcsets' => [
-            'default' => [400, 800, 1200, 1600, 2000],
+            // 2500: the largest upload (file blueprint `create`), so the
+            // zoomed images stay sharp on retina screens
+            'default' => [400, 800, 1200, 1600, 2000, 2500],
         ],
     ],
 ];
