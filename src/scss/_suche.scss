@@ -169,8 +169,11 @@ body.suche {
                 max-width: 24rem;
             }
 
+            // The block is centred, its lines start at the same left edge
+            // (as wide as the longest line, e.g. date range over opening)
             &__dates {
-                text-align: center;
+                justify-self: center;
+                text-align: left;
             }
 
             &__link {
