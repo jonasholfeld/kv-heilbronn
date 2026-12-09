@@ -1,6 +1,6 @@
 @mixin sansserif {
     font-family: AkzidenzGrotesk, sans-serif;
-    font-size: 1.2rem;
+    font-size: calc(1.2rem * var(--zoom, 1));
 }
 
 @mixin bubble {
@@ -15,7 +15,7 @@
     text-decoration: none !important;
     cursor: pointer;
     text-align: center;
-    font-size: 1rem;
+    font-size: calc(1rem * var(--zoom, 1));
     a {
         text-decoration: none !important;
     }

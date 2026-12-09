@@ -24,7 +24,8 @@ $termineColor = $terminePage && !$terminePage->color()->isEmpty()
 $reisenPage = page('reisen');
 ?>
 
-<main class="termine-template">
+<main id="main" class="termine-template">
+  <h1 class="visually-hidden"><?= $page->isHomePage() ? $site->title()->or('Kunstverein Heilbronn')->esc() : $page->title()->esc() ?></h1>
     <aside class="termine-sidebar sidebar-small">
         <div class="termine-page-info page-info"><a href="<?= page('termine')->url() ?>"><?= t('ui.dates') ?></a></div>
         <button class="menu-button-js termine-pill termine-pill--dark" type="button"><?= t('ui.menu') ?></button>

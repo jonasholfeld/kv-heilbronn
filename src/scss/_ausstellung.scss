@@ -92,7 +92,7 @@ body.ausstellung {
             background-color: var(--ausstellung-color);
             @include sansserif;
             padding: 1rem;
-            font-size: 3rem;
+            font-size: calc(3rem * var(--zoom, 1));
             // The dates a bit closer to the title than to the bottom of the
             // box
             &__artist-title {
@@ -421,7 +421,7 @@ body.ausstellung {
                     }
                     h2 {
                         @include sansserif;
-                        font-size: 3rem;
+                        font-size: calc(3rem * var(--zoom, 1));
                         span {
                             display: block;
                             line-height: 1;
@@ -460,7 +460,7 @@ body.ausstellung {
                         margin-top: 1.1rem;
                         @include sansserif;
                         letter-spacing: normal;
-                        font-size: 1.1rem;
+                        font-size: calc(1.1rem * var(--zoom, 1));
                         p {
                             margin-bottom: 1.1rem;
                         }
@@ -500,7 +500,7 @@ body.ausstellung {
                     // margin-top: 1.1rem;
                     @include sansserif;
                     letter-spacing: normal;
-                    font-size: 1.1rem;
+                    font-size: calc(1.1rem * var(--zoom, 1));
                     p {
                         margin-bottom: 1.1rem;
                     }

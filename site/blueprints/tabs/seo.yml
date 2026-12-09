@@ -1,0 +1,21 @@
+label: SEO
+icon: search
+fields:
+    seoInfo:
+        label: Suchmaschinen und Link-Vorschauen
+        type: info
+        text: Diese Angaben erscheinen bei Google und in der Vorschau, wenn die Seite z. B. per Messenger oder in sozialen Medien geteilt wird. Bleiben sie leer, werden automatisch der Anfang des Seitentexts und das erste Bild verwendet.
+    metaDescription:
+        label: Beschreibung
+        type: textarea
+        buttons: false
+        maxlength: 300
+        help: Ein bis zwei Sätze, am besten 120–160 Zeichen.
+    shareImage:
+        label: Vorschaubild
+        type: files
+        multiple: false
+        query: page.images
+        uploads: false
+        width: 1/2
+        help: Wird auf 1200 × 630 px zugeschnitten.

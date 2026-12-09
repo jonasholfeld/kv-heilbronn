@@ -14,7 +14,7 @@ $formErrorColor: #ff2700;
 
 @mixin formPill {
     @include sansserif;
-    font-size: 1rem;
+    font-size: calc(1rem * var(--zoom, 1));
     line-height: 1.15;
     display: inline-flex;
     align-items: center;
@@ -73,7 +73,7 @@ body.reise .single-reise-page__buttons-wrapper-outer .reise-form-open {
     overscroll-behavior: none;
     padding: 0 0.7rem 3rem;
     background-color: white;
-    font-size: 1rem;
+    font-size: calc(1rem * var(--zoom, 1));
     animation: form-overlay-in 0.3s ease;
     scrollbar-width: none;
     &::-webkit-scrollbar {
@@ -92,7 +92,7 @@ body.reise .single-reise-page__buttons-wrapper-outer .reise-form-open {
         background-color: white;
 
         h2 {
-            font-size: 1rem;
+            font-size: calc(1rem * var(--zoom, 1));
             text-transform: uppercase;
             outline: none;
         }
@@ -100,7 +100,7 @@ body.reise .single-reise-page__buttons-wrapper-outer .reise-form-open {
 
     &__close {
         @include sansserif;
-        font-size: 1rem;
+        font-size: calc(1rem * var(--zoom, 1));
         text-transform: uppercase;
         text-decoration: none !important;
         background: none;

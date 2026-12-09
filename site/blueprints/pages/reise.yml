@@ -87,3 +87,4 @@ tabs:
                 translate: false
                 uploads:
                     template: default
+    seo: tabs/seo

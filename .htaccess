@@ -1,8 +1,54 @@
+# Kirby .htaccess (based on Kirby's default)
+
 <IfModule mod_rewrite.c>
 RewriteEngine On
 RewriteBase /
 
+# www.kunstverein-heilbronn.de → kunstverein-heilbronn.de
+# (HTTP → HTTPS is switched on in the hosting panel: KAS → SSL)
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+# Block files and folders beginning with a dot (.env, .git, …),
+# except for the .well-known folder (SSL certificates)
+RewriteRule (^|/)\.(?!well-known/) index.php [L]
+
+# Block direct access to content, configuration, Kirby's source,
+# dependencies and development files
+RewriteRule ^content/(.*) index.php [L]
+RewriteRule ^site/(.*) index.php [L]
+RewriteRule ^kirby/(.*) index.php [L]
+RewriteRule ^(vendor|scripts|src|node_modules)/(.*) index.php [L]
+RewriteRule ^(Makefile|composer\.(json|lock)|package(-lock)?\.json|vite\.config\.js|[^/]+\.md|gehen\.html)$ index.php [L]
+
+# No directory listings (without `Options -Indexes`, which not every
+# host allows in .htaccess)
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^(assets|media)(/.*)?$ index.php [L]
+
+# Make site links work
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^ index.php [L]
+RewriteRule ^(.*) index.php [L]
+</IfModule>
+
+# Pass the Authorization header to PHP
+SetEnvIf Authorization "(.+)" HTTP_AUTHORIZATION=$1
+
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+
+# Built assets and Kirby's thumbs have the content hash in their URL:
+# they never change and may be cached for good
+<FilesMatch "\.(css|js|woff2|jpe?g|png|webp|avif|gif|svg)$">
+Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{REQUEST_URI} =~ m#^/(assets/dist|media)/#"
+</FilesMatch>
+</IfModule>
+
+# Compress text responses
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/plain text/html text/css text/xml application/xml application/javascript application/json image/svg+xml
 </IfModule>

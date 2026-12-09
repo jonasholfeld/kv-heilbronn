@@ -103,7 +103,8 @@ $galleryItems = array_values(array_filter(array_map(
 )));
 ?>
 
-<main class="single-ausstellung-page" style="--ausstellung-color: <?= $page->color()->isEmpty() ? '#dce0e3' : $page->color() ?>">
+<main id="main" class="single-ausstellung-page" style="--ausstellung-color: <?= $page->color()->isEmpty() ? '#dce0e3' : $page->color() ?>">
+  <h1 class="visually-hidden"><?= $page->isHomePage() ? $site->title()->or('Kunstverein Heilbronn')->esc() : $page->title()->esc() ?></h1>
     <div class="single-ausstellung-page__top-info-box">
         <div class="single-ausstellung-page__top-info-box__artist-title">
             <span><?= $page->kuenstler() ?></span>
@@ -220,7 +221,7 @@ $galleryItems = array_values(array_filter(array_map(
         </div>
         <div class="single-ausstellung-page__buttons-wrapper-outer">
             <?php if($page->galerie()->toFiles()->count() < 4): ?>
-                <a class="ausstellungen-back-link bubble" href="<?= page('ausstellungen')->url() ?>"><?= t('ui.exhibitions') ?></a>
+                <a class="ausstellungen-back-link bubble" data-back-link href="<?= page('ausstellungen')->url() ?>"><?= t('ui.exhibitions') ?></a>
             <?php else: ?>
                 <button class="close-text-mode-js bubble"><?= t('ui.close') ?></button>
             <?php endif ?>
@@ -288,7 +289,7 @@ $galleryItems = array_values(array_filter(array_map(
         </div>
     </div>
     <div class="bottom-button-wrapper">
-        <a class="ausstellungen-back-link bubble" href="<?= page('ausstellungen')->url() ?>"><?= t('ui.exhibitions') ?></a>
+        <a class="ausstellungen-back-link bubble" data-back-link href="<?= page('ausstellungen')->url() ?>"><?= t('ui.exhibitions') ?></a>
         <a class="ausstellungen-home-link bubble" href="<?= site()->url() ?>"><?= t('ui.homepage') ?></a>
     </div>
 </main>

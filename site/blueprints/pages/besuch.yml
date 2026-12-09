@@ -64,3 +64,4 @@ tabs:
                 maxlength: 200
                 help: Erscheint im Suchergebnis dieser Seite. Leer gelassen steht dort der Anfang des Kontakts.
                 width: 1/2
+    seo: tabs/seo

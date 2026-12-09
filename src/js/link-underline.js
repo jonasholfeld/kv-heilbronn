@@ -37,7 +37,7 @@ const REVEAL_LINKS = [
 // keep their look. Never whole boxes that are links (their text is wrapped
 // in blocks): the line would run along the bottom of the box.
 function isUnderlined(link) {
-    if (link.matches('.bubble, .section-label')) return false
+    if (link.matches('.bubble, .section-label, .skip-link')) return false
     if (link.querySelector('p, div, ul, ol, h1, h2, h3, h4, header, section'))
         return false
     return getComputedStyle(link).textDecorationLine.includes('underline')
@@ -122,7 +122,7 @@ function findMarker(link) {
 // box in white. It turns square on hover like the markers above. Not for
 // buttons, image links, whole boxes that are links, the menu, the page
 // titles in the top bars and the category tags on the homepage.
-const NO_DOT = '#site-menu, .bubble, .page-info, .site-header, .label-wrapper'
+const NO_DOT = '#site-menu, .bubble, .page-info, .site-header, .label-wrapper, .skip-link'
 // Phone numbers, also the ones iOS turns into links by itself
 const NO_DOT_LINKS = 'a[href^="tel:"], a[x-apple-data-detectors]'
 const BLOCK_CONTENT = 'p, div, ul, ol, h1, h2, h3, h4, header, section'

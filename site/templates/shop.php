@@ -2,7 +2,8 @@
 <?php snippet('navi', ['includeSiteMenu' => false]) ?>
 <div class="shop-layout">
 
-<main class="shop-overview">
+<main id="main" class="shop-overview">
+  <h1 class="visually-hidden"><?= $page->isHomePage() ? $site->title()->or('Kunstverein Heilbronn')->esc() : $page->title()->esc() ?></h1>
     <aside class="shop-sidebar sidebar-small">
         <div class="shop-page-info page-info"><a href="<?= page('shop')->url() ?>"><?= t('ui.shop') ?></a></div>
         <button class="menu-button-js bubble bubble-inverted" type="button"><?= t('ui.menu') ?></button>

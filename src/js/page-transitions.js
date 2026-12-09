@@ -12,6 +12,7 @@
 import Swup from 'swup'
 import SwupPreloadPlugin from '@swup/preload-plugin'
 import SwupScrollPlugin from '@swup/scroll-plugin'
+import SwupA11yPlugin from '@swup/a11y-plugin'
 
 // Kirby panel/API, uploaded media and file downloads load normally
 const IGNORED_PATHS = /^\/(panel|api|media)(\/|$)|\.[a-z0-9]{2,4}$/i
@@ -30,6 +31,9 @@ const SEARCH_RESULTS = '#suche-results'
 // Text or image mode of an exhibition, kept in its history entry (set in
 // ausstellung.js) so going back shows the mode the page was left in
 export const TEXT_MODE_STATE = 'kvTextMode'
+// The page a history entry was reached from by a link (path and query), so
+// back links can go back in the history instead (see 'link:click' below)
+const FROM_STATE = 'kvFrom'
 
 // Everything in the incoming content except the small sidebar
 const HANDOFF_FADE_SELECTOR =
@@ -236,6 +240,15 @@ export function setupPageTransitions({ onBeforeSwap, onAfterSwap }) {
         },
         plugins: [
             new SwupPreloadPlugin(),
+            // Announces the new page to screen readers and moves the focus to
+            // it. Reduced motion is handled by the transitions themselves.
+            new SwupA11yPlugin({
+                respectReducedMotion: false,
+                announcements: {
+                    de: { visit: 'Seite geladen: {title}', url: 'Neue Seite: {url}' },
+                    en: { visit: 'Navigated to: {title}', url: 'New page at {url}' },
+                },
+            }),
             new SwupScrollPlugin({
                 animateScroll: {
                     betweenPages: false,
@@ -244,6 +257,23 @@ export function setupPageTransitions({ onBeforeSwap, onAfterSwap }) {
                 },
             }),
         ],
+    })
+
+    // Back links of single pages (data-back-link, e.g. „Shop“ on an edition)
+    // go back in the history when the page was opened from the overview
+    // they lead to: the overview then shows up as it was left (scroll
+    // position, open row, filter; scroll-memory.js). Otherwise, e.g. when
+    // the page was opened directly, they are normal links.
+    swup.hooks.replace('link:click', (visit, args, defaultHandler) => {
+        if (
+            args.el.hasAttribute('data-back-link') &&
+            window.history.state?.[FROM_STATE] === visit.to.url
+        ) {
+            args.event.preventDefault()
+            window.history.back()
+            return
+        }
+        return defaultHandler(visit, args)
     })
 
     // A link to a section of the current page (e.g. Team in the menu on
@@ -388,6 +418,14 @@ export function setupPageTransitions({ onBeforeSwap, onAfterSwap }) {
 
     // Runs after the new content is in place and scrolled to top
     swup.hooks.on('page:view', (visit) => {
+        // New history entry: remember where it was reached from
+        if (!visit.history.popstate && visit.from.url !== visit.to.url) {
+            window.history.replaceState(
+                { ...(window.history.state ?? {}), [FROM_STATE]: visit.from.url },
+                ''
+            )
+        }
+
         onAfterSwap()
 
         // The field stays, so it shows the query of a search gone back to

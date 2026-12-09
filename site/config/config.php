@@ -1,9 +1,17 @@
 <?php
 
-// Credentials live in /.env (not in git, see .env.example); real environment
-// variables take precedence
-$envFile = dirname(__DIR__, 2) . '/.env';
-if (is_file($envFile)) {
+// Credentials live in a .env file (not in git, see .env.example); real
+// environment variables take precedence. On the server it sits one folder
+// above the website, out of reach of the web server; locally in the
+// project folder.
+$envFile = null;
+foreach ([dirname(__DIR__, 3) . '/.env', dirname(__DIR__, 2) . '/.env'] as $candidate) {
+    if (is_file($candidate) && is_readable($candidate)) {
+        $envFile = $candidate;
+        break;
+    }
+}
+if ($envFile) {
     foreach (file($envFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $line) {
         if (str_starts_with(trim($line), '#') || !str_contains($line, '=')) {
             continue;
@@ -24,6 +32,15 @@ $isDebug = $debug !== false
 
 return [
     'debug' => $isDebug,
+
+    // Fixed base URL for links (also in Panel e-mails), so a forged Host
+    // header can't change them and a proxy's port/scheme doesn't leak in.
+    // Unknown hosts get the main address; locally and in CLI scripts the
+    // address is detected.
+    'url' => ($isLocalHost || PHP_SAPI === 'cli') ? null : ([
+        'neu.kunstverein-heilbronn.de'    => 'https://neu.kunstverein-heilbronn.de',
+        'kvheilbronn.jholfeld.uber.space' => 'https://kvheilbronn.jholfeld.uber.space',
+    ][strtolower(explode(':', $host)[0])] ?? 'https://kunstverein-heilbronn.de'),
 
     // Rendered HTML is cached and flushed automatically on every Panel change
     'cache' => [

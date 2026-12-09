@@ -31,7 +31,7 @@ $mEase: cubic-bezier(0.22, 1, 0.36, 1);
 $mMenuMinGap: 4.5rem;
 
 @mixin mobileBubble {
-    font-size: $mBubbleFontSize;
+    font-size: calc($mBubbleFontSize * var(--zoom, 1));
     line-height: 1.3;
     padding: 2.1rem 3rem 1.5rem;
     border-radius: 5rem;
@@ -197,7 +197,7 @@ $mMenuMinGap: 4.5rem;
             padding: $mMenuMinGap 2.2rem 0;
             background-color: transparent !important;
             button {
-                font-size: $mBubbleFontSize;
+                font-size: calc($mBubbleFontSize * var(--zoom, 1));
                 color: black !important;
             }
         }
@@ -266,7 +266,7 @@ $mMenuMinGap: 4.5rem;
         }
 
         .site-menu__group-title {
-            font-size: $mBubbleFontSize;
+            font-size: calc($mBubbleFontSize * var(--zoom, 1));
             line-height: 1.3;
         }
 
@@ -279,7 +279,7 @@ $mMenuMinGap: 4.5rem;
             border-radius: 9rem;
             background-color: var(--mMenuGroup) !important;
             color: black !important;
-            font-size: $mBubbleFontSize;
+            font-size: calc($mBubbleFontSize * var(--zoom, 1));
             line-height: 1.3;
 
             &:hover {
@@ -303,7 +303,7 @@ $mMenuMinGap: 4.5rem;
                 padding-left: 0;
                 .site-menu__lang-btn {
                     color: black !important;
-                    font-size: $mBubbleFontSize;
+                    font-size: calc($mBubbleFontSize * var(--zoom, 1));
                     line-height: 1.3;
                     text-transform: uppercase;
                     // The line of .link-animated__label, as for Schliessen
@@ -506,7 +506,7 @@ $mMenuMinGap: 4.5rem;
                     gap: 1.25em;
                     margin-left: 0;
                     padding: $mBoxPadding;
-                    font-size: $mFontSize;
+                    font-size: calc($mFontSize * var(--zoom, 1));
                     .exhibition__label {
                         white-space: normal;
                     }
@@ -570,7 +570,7 @@ $mMenuMinGap: 4.5rem;
                     padding: 0;
                     gap: 1.6rem;
                     background-color: transparent;
-                    font-size: $mFontSize;
+                    font-size: calc($mFontSize * var(--zoom, 1));
                     &:hover {
                         background-color: transparent;
                         .termin__body {
@@ -624,7 +624,7 @@ $mMenuMinGap: 4.5rem;
                     flex: none;
                     margin-right: 0;
                     padding: $mBoxPadding;
-                    font-size: $mFontSize;
+                    font-size: calc($mFontSize * var(--zoom, 1));
                     .shop-item__label {
                         margin-bottom: 1.25em;
                     }
@@ -653,7 +653,7 @@ $mMenuMinGap: 4.5rem;
                 .infobox-info {
                     margin-left: 0;
                     padding: $mBoxPadding;
-                    font-size: $mFontSize;
+                    font-size: calc($mFontSize * var(--zoom, 1));
                     .infobox__title {
                         margin-bottom: $mBlockSpacing;
                     }
@@ -675,7 +675,7 @@ $mMenuMinGap: 4.5rem;
         gap: $mGap;
         padding: 0;
         background-color: transparent;
-        font-size: $mFontSize !important;
+        font-size: calc($mFontSize * var(--zoom, 1)) !important;
 
         > div {
             flex: none;
@@ -686,7 +686,7 @@ $mMenuMinGap: 4.5rem;
 
         p,
         h2 {
-            font-size: $mFontSize !important;
+            font-size: calc($mFontSize * var(--zoom, 1)) !important;
             margin-bottom: 1.25em !important;
         }
 

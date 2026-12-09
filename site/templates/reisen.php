@@ -40,7 +40,8 @@ function reiseCategoryLabel(string $category): string {
 }
 ?>
 
-<main class="reisen-template">
+<main id="main" class="reisen-template">
+  <h1 class="visually-hidden"><?= $page->isHomePage() ? $site->title()->or('Kunstverein Heilbronn')->esc() : $page->title()->esc() ?></h1>
     <aside class="reisen-sidebar sidebar-small">
         <div class="reisen-page-info page-info"><a href="<?= page('reisen')->url() ?>"><?= t('ui.travels') ?></a></div>
         <button class="menu-button-js reisen-pill reisen-pill--dark" type="button"><?= t('ui.menu') ?></button>

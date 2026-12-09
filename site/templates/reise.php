@@ -14,9 +14,9 @@ $formResult = $page->formResult('reise');
 <?php snippet('head', ['colorPage' => $reiseColor]) ?>
 <?php snippet('navi', ['includeSiteMenu' => false]) ?>
 
-<main class="single-reise-page<?= $formResult ? ' is-form-open' : '' ?>" data-form-host style="--reise-color: <?= $reiseColor ?>">
+<main id="main" class="single-reise-page<?= $formResult ? ' is-form-open' : '' ?>" data-form-host style="--reise-color: <?= $reiseColor ?>">
     <aside class="reisen-sidebar sidebar-small">
-        <div class="reisen-page-info page-info"><a href="<?= page('reisen')->url() ?>"><?= t('ui.travels') ?></a></div>
+        <div class="reisen-page-info page-info"><a data-back-link href="<?= page('reisen')->url() ?>"><?= t('ui.travels') ?></a></div>
         <button class="menu-button-js reisen-pill reisen-pill--dark" type="button"><?= t('ui.menu') ?></button>
         <a class="reisen-pill reisen-pill--dark reisen-home-link" href="<?= site()->url() ?>"><?= t('ui.homepage') ?></a>
     </aside>
@@ -48,7 +48,7 @@ $formResult = $page->formResult('reise');
                     <?php endif ?>
                 </div>
                 <div class="single-reise-page__buttons-wrapper-outer">
-                    <a class="reise-back-link bubble" href="<?= page('reisen')->url() ?>"><?= t('ui.travels') ?></a>
+                    <a class="reise-back-link bubble" data-back-link href="<?= page('reisen')->url() ?>"><?= t('ui.travels') ?></a>
                     <?php if ($hasForm): ?>
                         <button class="reise-form-open bubble" type="button" data-form-open>
                             <?= esc($reisenPage->formularOeffnen()->or(t('ui.registration'))->value()) ?>
@@ -92,7 +92,7 @@ $formResult = $page->formResult('reise');
     </div>
     <?php // Mobile only: the last boxes, below the images ?>
     <div class="single-reise-page__mobile-links">
-        <div><a class="reise-back-link bubble" href="<?= page('reisen')->url() ?>"><?= t('ui.travels') ?></a></div>
+        <div><a class="reise-back-link bubble" data-back-link href="<?= page('reisen')->url() ?>"><?= t('ui.travels') ?></a></div>
         <div><a class="reise-home-link bubble" href="<?= site()->url() ?>"><?= t('ui.homepage') ?></a></div>
     </div>
     <?php if ($hasForm || $formResult): ?>

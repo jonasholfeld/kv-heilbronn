@@ -64,7 +64,8 @@ sort($allArtists, SORT_NATURAL | SORT_FLAG_CASE);
 
 ?>
 
-<main class="ausstellungen-template">
+<main id="main" class="ausstellungen-template">
+  <h1 class="visually-hidden"><?= $page->isHomePage() ? $site->title()->or('Kunstverein Heilbronn')->esc() : $page->title()->esc() ?></h1>
   <aside class="ausstellungen-sidebar sidebar-small">
     <div class="ausstellungen-page-info page-info"><a href="<?= page('ausstellungen')->url() ?>"><?= t('ui.exhibitions') ?></a></div>
     <button class="menu-button-js ausstellungen-pill ausstellungen-pill--dark" type="button"><?= t('ui.menu') ?></button>

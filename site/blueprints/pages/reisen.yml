@@ -92,3 +92,4 @@ tabs:
                         type: fields
                         fields:
                             formularEinstellungen: fields/formular-einstellungen
+    seo: tabs/seo

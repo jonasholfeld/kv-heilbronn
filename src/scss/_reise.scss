@@ -209,7 +209,7 @@ body.reise {
             }
 
             .single-reise-page__title {
-                font-size: 3rem;
+                font-size: calc(3rem * var(--zoom, 1));
                 line-height: 1;
                 text-transform: uppercase;
                 margin: 0 0 1.2rem 0 !important;

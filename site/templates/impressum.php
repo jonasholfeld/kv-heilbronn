@@ -1,7 +1,8 @@
 <?php snippet('head') ?>
 <?php snippet('navi', ['includeSiteMenu' => false]) ?>
 
-<main class="besuch-template">
+<main id="main" class="besuch-template">
+  <h1 class="visually-hidden"><?= $page->isHomePage() ? $site->title()->or('Kunstverein Heilbronn')->esc() : $page->title()->esc() ?></h1>
     <aside class="besuch-sidebar sidebar-small">
         <div class="besuch-page-info page-info"><a href="<?= page('impressum')->url() ?>"><?= t('ui.imprint') ?></a></div>
         <button class="menu-button-js besuch-pill besuch-pill--dark" type="button"><?= t('ui.menu') ?></button>

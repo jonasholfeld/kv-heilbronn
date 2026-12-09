@@ -211,7 +211,7 @@ html:not(.is-changing) body.pre-init {
     }
     &__title {
         display: block;
-        font-size: clamp(3.5rem, 11vw, 9rem);
+        font-size: calc(clamp(3.5rem, 11vw, 9rem) * var(--zoom, 1));
         font-weight: 900;
         line-height: 0.88;
         letter-spacing: -0.02em;
@@ -279,7 +279,7 @@ html:not(.is-changing) body.pre-init {
         border-radius: 2rem;
         color: white;
         font: inherit;
-        font-size: 0.7rem;
+        font-size: calc(0.7rem * var(--zoom, 1));
         letter-spacing: 0.1em;
         text-transform: uppercase;
         cursor: pointer;
@@ -289,7 +289,7 @@ html:not(.is-changing) body.pre-init {
         padding: 0.3rem 0.9rem;
         border-radius: 2rem;
         background: transparent;
-        font-size: 0.7rem;
+        font-size: calc(0.7rem * var(--zoom, 1));
         letter-spacing: 0.1em;
         text-transform: uppercase;
         text-decoration: none;
@@ -314,20 +314,20 @@ html:not(.is-changing) body.pre-init {
 
 .eyebrow {
     margin: 0 0 0.75rem;
-    font-size: 0.875rem;
+    font-size: calc(0.875rem * var(--zoom, 1));
     letter-spacing: 0.14em;
     text-transform: uppercase;
 }
 
 h1 {
     margin: 0 0 1rem;
-    font-size: clamp(2.5rem, 8vw, 5.5rem);
+    font-size: calc(clamp(2.5rem, 8vw, 5.5rem) * var(--zoom, 1));
     line-height: 0.94;
 }
 
 .copy {
     max-width: 44rem;
-    font-size: 1.125rem;
+    font-size: calc(1.125rem * var(--zoom, 1));
     line-height: 1.6;
 }
 
@@ -365,7 +365,7 @@ footer {
     transition:
         margin-left 0.5s ease,
         background-color 0.5s ease;
-    font-size: 1rem !important;
+    font-size: calc(1rem * var(--zoom, 1)) !important;
     div {
         flex: 1;
     }
@@ -377,12 +377,12 @@ footer {
     p,
     h2 {
         margin-bottom: 2rem !important;
-        font-size: 1rem !important;
+        font-size: calc(1rem * var(--zoom, 1)) !important;
     }
     ul {
         li {
             line-height: 1.15;
-            font-size: 1rem !important;
+            font-size: calc(1rem * var(--zoom, 1)) !important;
         }
         li::before {
             content: '';
@@ -460,3 +460,59 @@ strong {
 @import 'mobile-shop';
 @import 'mobile-besuch';
 @import 'mobile-forms';
+
+// ── Accessibility ─────────────────────────────────────────────────────────
+
+// Hidden on screen, read by screen readers (e.g. the h1 of pages whose title
+// is shown as an image or in the sidebar)
+.visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0 0 0 0) !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+// First stop when tabbing: jumps past the menu to the page content
+.skip-link {
+    position: fixed;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 1000;
+    padding: 0.6rem 1rem;
+    background: black;
+    color: white;
+    font-size: max(1rem, 16px);
+    text-decoration: none;
+    transform: translateY(-200%);
+
+    &:focus-visible {
+        transform: none;
+    }
+}
+
+// A visible focus for keyboard users wherever none is set
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+// The content is focused after page changes (swup a11y plugin), it needs no ring
+main:focus,
+body:focus {
+    outline: none;
+}
+
+// Browser zoom (--zoom, head.php): the text grows, its boxes don't. Words
+// longer than their box hyphenate, or break where that is not possible,
+// instead of running out or being cut off.
+html.is-zoomed body {
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    overflow-wrap: break-word;
+}

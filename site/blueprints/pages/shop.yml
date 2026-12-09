@@ -97,3 +97,4 @@ tabs:
                         type: fields
                         fields:
                             katalogFormularEinstellungen: fields/formular-einstellungen-katalog
+    seo: tabs/seo

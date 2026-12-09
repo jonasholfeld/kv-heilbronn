@@ -55,3 +55,4 @@ tabs:
                         type: date
                         display: DD.MM.YYYY
                         width: 1/6
+    seo: tabs/seo

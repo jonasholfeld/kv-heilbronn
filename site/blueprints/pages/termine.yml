@@ -62,3 +62,4 @@ tabs:
                     eventcategory:
                         label: Art
                         width: 1/6
+    seo: tabs/seo

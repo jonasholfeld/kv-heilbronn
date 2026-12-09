@@ -61,7 +61,7 @@ $overlayColor: #e4d6df;
 
     &__header {
         font-family: AkzidenzGrotesk, sans-serif;
-        font-size: 3rem;
+        font-size: calc(3rem * var(--zoom, 1));
         letter-spacing: 0.01em;
         text-transform: uppercase;
         line-height: 1.05;
@@ -72,7 +72,7 @@ $overlayColor: #e4d6df;
         list-style: none;
         padding: 0;
         margin: 0;
-        font-size: 3rem;
+        font-size: calc(3rem * var(--zoom, 1));
 
         flex: 1;
         display: flex;
@@ -88,7 +88,7 @@ $overlayColor: #e4d6df;
         // Override global line-height for <p> inside the overlay bullets
         li > p {
             font-family: AkzidenzGrotesk, sans-serif;
-            font-size: 3rem;
+            font-size: calc(3rem * var(--zoom, 1));
             letter-spacing: 0.02em;
             line-height: 1.1;
             margin: 0;
@@ -115,7 +115,7 @@ $overlayColor: #e4d6df;
         display: flex;
         gap: 1rem;
         font-family: AkzidenzGrotesk, sans-serif;
-        font-size: 1rem;
+        font-size: calc(1rem * var(--zoom, 1));
         letter-spacing: 0.02em;
     }
 
@@ -124,7 +124,7 @@ $overlayColor: #e4d6df;
 
         h2 {
             font-family: AkzidenzGrotesk, sans-serif;
-            font-size: 1rem;
+            font-size: calc(1rem * var(--zoom, 1));
             letter-spacing: 0.02em;
             text-transform: uppercase;
             font-weight: normal;
@@ -134,7 +134,7 @@ $overlayColor: #e4d6df;
 
         p,
         a {
-            font-size: 1rem;
+            font-size: calc(1rem * var(--zoom, 1));
             line-height: 1.15;
             margin: 0;
         }

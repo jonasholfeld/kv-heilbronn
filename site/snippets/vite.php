@@ -45,6 +45,14 @@ if (!$chunk) {
     return;
 }
 
+// The web font is needed for the first paint: load it alongside the CSS
+foreach ($manifest as $asset):
+    if (str_ends_with($asset['file'] ?? '', '.woff2')): ?>
+  <link rel="preload" href="<?= url('assets/dist/' . $asset['file']) ?>" as="font" type="font/woff2" crossorigin>
+<?php
+    endif;
+endforeach;
+
 foreach ($chunk['css'] ?? [] as $cssFile): ?>
   <link rel="stylesheet" href="<?= url('assets/dist/' . $cssFile) ?>">
 <?php endforeach; ?>

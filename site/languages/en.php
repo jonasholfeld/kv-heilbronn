@@ -100,6 +100,8 @@ return [
     'ui.exhibition' => 'Exhibition',
     'ui.event' => 'Event',
     'ui.edition' => 'Edition',
+    'ui.skip_to_content' => 'Skip to content',
+    'ui.logo_home' => 'Kunstverein Heilbronn – Homepage',
     'ui.catalogue' => 'Catalogue',
   ]
 ];

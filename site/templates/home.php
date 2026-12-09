@@ -52,7 +52,8 @@ $termineItems = $terminePage
   : [];
 ?>
 
-<main class="home">
+<main id="main" class="home">
+  <h1 class="visually-hidden"><?= $page->isHomePage() ? $site->title()->or('Kunstverein Heilbronn')->esc() : $page->title()->esc() ?></h1>
   <?php if ($currentExhibition): ?>
     <?= snippet('exhibitionpreview', ['exhibition' => $currentExhibition, 'exhiClass' => 'current', 'exhiLabel' => t('ui.current')]) ?>
   <?php endif ?>

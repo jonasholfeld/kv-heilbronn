@@ -9,7 +9,8 @@ $hasForm = $page->formular()->toBlocks()->isNotEmpty();
 $satzung = $page->satzungpdf()->toFile();
 ?>
 
-<main class="kunstverein-template<?= $formResult ? ' is-form-open' : '' ?>" data-form-host>
+<main id="main" class="kunstverein-template<?= $formResult ? ' is-form-open' : '' ?>" data-form-host>
+  <h1 class="visually-hidden"><?= $page->isHomePage() ? $site->title()->or('Kunstverein Heilbronn')->esc() : $page->title()->esc() ?></h1>
     <aside class="kunstverein-sidebar sidebar-small">
         <div class="kunstverein-page-info page-info"><a href="<?= page('kunstverein')->url() ?>"><?= t('ui.kunstverein') ?></a></div>
         <button class="menu-button-js kunstverein-pill kunstverein-pill--dark" type="button"><?= t('ui.menu') ?></button>

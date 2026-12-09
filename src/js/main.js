@@ -1,5 +1,6 @@
 import '../scss/main.scss'
 import { setupPageTransitions } from './page-transitions.js'
+import { setupMenuA11y, setupZoomLayout } from './a11y.js'
 import { setupLinkUnderlines, setupLinkMarkers } from './link-underline.js'
 import { keepScrollPosition } from './scroll-memory.js'
 
@@ -1681,5 +1682,14 @@ function whenStylesLoaded() {
 
 whenStylesLoaded().then(() => {
     startPage()
-    setupPageTransitions({ onBeforeSwap: stopPage, onAfterSwap: startPage })
+    const syncMenuA11y = setupMenuA11y()
+    const syncZoomLayout = setupZoomLayout()
+    setupPageTransitions({
+        onBeforeSwap: stopPage,
+        onAfterSwap: () => {
+            syncZoomLayout()
+            startPage()
+            syncMenuA11y()
+        },
+    })
 })

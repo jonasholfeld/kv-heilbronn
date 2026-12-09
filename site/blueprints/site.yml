@@ -212,3 +212,25 @@ tabs:
                         query: site.files.template('favicon')
                         width: 1/2
                         help: Das kleine Symbol im Browser-Tab. Am besten ein quadratisches PNG (mind. 512 × 512 px) oder SVG. Daraus werden automatisch die passenden Größen erzeugt.
+
+            seoSection:
+                type: fields
+                fields:
+                    seoHeadline:
+                        label: Suchmaschinen und Link-Vorschauen
+                        type: headline
+                    metaDescription:
+                        label: Standard-Beschreibung
+                        type: textarea
+                        buttons: false
+                        maxlength: 300
+                        help: Für die Startseite und alle Seiten ohne eigenen Text (120–160 Zeichen).
+                        width: 1/2
+                    shareImage:
+                        label: Standard-Vorschaubild
+                        type: files
+                        multiple: false
+                        translate: false
+                        query: site.images
+                        width: 1/2
+                        help: Für Seiten ohne eigenes Bild, z. B. die Startseite. Wird auf 1200 × 630 px zugeschnitten.

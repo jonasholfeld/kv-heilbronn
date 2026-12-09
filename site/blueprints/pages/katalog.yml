@@ -75,3 +75,4 @@ tabs:
                         label: Bezeichnung
                         type: text
                         required: true
+    seo: tabs/seo

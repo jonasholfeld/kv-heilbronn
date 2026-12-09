@@ -159,3 +159,4 @@ tabs:
                         translate: false
                         uploads:
                             template: logo
+    seo: tabs/seo

@@ -13,7 +13,8 @@ $colors = [
 ];
 ?>
 
-<main class="suche-template">
+<main id="main" class="suche-template">
+  <h1 class="visually-hidden"><?= $page->isHomePage() ? $site->title()->or('Kunstverein Heilbronn')->esc() : $page->title()->esc() ?></h1>
     <aside class="suche-sidebar sidebar-small">
         <div class="suche-page-info page-info"><a href="<?= $page->url() ?>"><?= t('ui.search') ?></a></div>
         <button class="menu-button-js suche-pill suche-pill--dark" type="button"><?= t('ui.menu') ?></button>
