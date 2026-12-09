@@ -4,7 +4,7 @@
     "src": "src/fonts/AkzidenzGrotesk.woff2"
   },
   "src/js/ausstellung.js": {
-    "file": "assets/ausstellung-Dc1ZKBbK.js",
+    "file": "assets/ausstellung-YaEPQApm.js",
     "name": "ausstellung",
     "src": "src/js/ausstellung.js",
     "isDynamicEntry": true,
@@ -25,7 +25,7 @@
     "isDynamicEntry": true
   },
   "src/js/main.js": {
-    "file": "assets/main-0LNjyxZ4.js",
+    "file": "assets/main-Dxmjq4MK.js",
     "name": "main",
     "src": "src/js/main.js",
     "isEntry": true,
@@ -37,7 +37,7 @@
       "src/js/form-overlay.js"
     ],
     "css": [
-      "assets/main-MZRNa2Lj.css"
+      "assets/main-CNbm0ZiL.css"
     ],
     "assets": [
       "assets/AkzidenzGrotesk-DdqcRqkk.woff2"
@@ -50,7 +50,7 @@
     "isDynamicEntry": true
   },
   "src/js/shop.js": {
-    "file": "assets/shop-CCUd-Qdt.js",
+    "file": "assets/shop-Czv_r7-n.js",
     "name": "shop",
     "src": "src/js/shop.js",
     "isDynamicEntry": true,

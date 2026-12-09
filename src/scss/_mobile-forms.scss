@@ -237,6 +237,21 @@ $mFieldPadding: 3.6rem;
             aspect-ratio: 3 / 2;
         }
 
+        // As high as the boxes, as in the desktop list
+        &__edition-list {
+            --edition-height: calc(100cqw * 2 / 3);
+        }
+
+        &__edition:has(.kv-form__edition-image--portrait) {
+            width: 100%;
+        }
+
+        &__edition-image--portrait {
+            --edition-padding: 0;
+
+            aspect-ratio: auto;
+        }
+
         &__edition-number {
             display: flex;
             justify-content: space-between;

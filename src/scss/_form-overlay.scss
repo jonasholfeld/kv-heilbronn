@@ -306,6 +306,10 @@ body.reise .single-reise-page__buttons-wrapper-outer .reise-form-open {
     // Six per row across the whole form
     &__edition-list {
         --edition-gap: 1rem;
+        // Height of a landscape box, for the portrait images (cqw: this list)
+        --edition-height: calc((100cqw - 5 * var(--edition-gap)) / 6 * 5.75 / 8.7);
+
+        container-type: inline-size;
 
         display: flex;
         flex-wrap: wrap;
@@ -356,9 +360,37 @@ body.reise .single-reise-page__buttons-wrapper-outer .reise-form-open {
         }
     }
 
-    // Portrait images stand on white; the grey only fills out landscape ones
+    // Portrait images without a grey box: as high as the landscape boxes,
+    // as wide as the image itself
+    &__edition:has(&__edition-image--portrait) {
+        width: auto;
+    }
+
     &__edition-image--portrait {
+        --edition-padding: 0;
+
+        width: fit-content;
+        height: var(--edition-height);
+        aspect-ratio: auto;
         background-color: transparent;
+        overflow: hidden;
+
+        img {
+            position: static;
+            display: block;
+            width: auto;
+            height: 100%;
+        }
+
+        // The frame (selected, error) on top of the image, not beneath it
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            box-shadow: inherit;
+            pointer-events: none;
+        }
     }
 
     &__edition-number {
