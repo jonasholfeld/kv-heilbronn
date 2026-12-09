@@ -42,7 +42,8 @@ foreach ($blocks as $block):
                     <?php foreach ($editions as $edition): ?>
                         <label class="kv-form__edition">
                             <input type="checkbox" name="<?= $name ?>[]" value="<?= esc($edition['number'], 'attr') ?>">
-                            <span class="kv-form__edition-image">
+                            <?php // Portrait images without the grey box (_form-overlay.scss) ?>
+                            <span class="kv-form__edition-image<?= $edition['image']?->isPortrait() ? ' kv-form__edition-image--portrait' : '' ?>">
                                 <?php if ($edition['image']): ?>
                                     <?php snippet('image', [
                                         'file'  => $edition['image'],

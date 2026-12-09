@@ -356,6 +356,11 @@ body.reise .single-reise-page__buttons-wrapper-outer .reise-form-open {
         }
     }
 
+    // Portrait images stand on white; the grey only fills out landscape ones
+    &__edition-image--portrait {
+        background-color: transparent;
+    }
+
     &__edition-number {
         padding: 0.2rem 0 0.1rem;
         line-height: 1.15;

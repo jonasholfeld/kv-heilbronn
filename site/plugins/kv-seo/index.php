@@ -171,8 +171,15 @@ App::plugin('kv/seo', [
                     return go($target, 301);
                 }
 
-                if ($path === '' || page($path)) {
+                if ($path === '') {
                     return $this->next();
+                }
+
+                // A page without language code (/suche?q=…): Kirby would send
+                // it to the German version without the query, so keep it here
+                if ($page = page($path)) {
+                    $queryString = $query->toString();
+                    return go($page->url(kirby()->defaultLanguage()->code()) . ($queryString !== '' ? '?' . $queryString : ''), 302);
                 }
 
                 $target = $redirects['paths'][$path] ?? null;
