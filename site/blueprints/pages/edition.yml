@@ -66,6 +66,14 @@ tabs:
         label: Bestellung
         icon: cart
         fields:
+            vergriffen:
+                label: Vergriffen
+                type: toggle
+                text:
+                    - Bestellbar
+                    - Vergriffen
+                translate: false
+                help: Ist die Option aktiv, wird kein Bestellen-Button und kein Bestellformular angezeigt.
             editionen:
                 label: Kaufbare Editionen
                 type: structure

@@ -83,7 +83,8 @@ function kvForms(): array
 
     $shopItem = fn (string $template) => fn (Page $page) =>
         $page->parent()?->id() === 'shop' &&
-        $page->intendedTemplate()->name() === $template;
+        $page->intendedTemplate()->name() === $template &&
+        $page->vergriffen()->toBool() === false;
 
     return $forms ??= [
         'edition' => [

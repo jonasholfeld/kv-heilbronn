@@ -82,7 +82,10 @@ $mFieldPadding: 3.6rem;
         }
 
         &__info p + p,
-        &--reise &__info p + p {
+        &--reise &__info p + p,
+        &--reise &__info p + ul,
+        &--reise &__info ul + p,
+        &--reise &__info ul + ul {
             margin-top: 1.3em;
         }
 

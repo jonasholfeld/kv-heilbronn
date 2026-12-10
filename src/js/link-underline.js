@@ -122,7 +122,7 @@ function findMarker(link) {
 // box in white. It turns square on hover like the markers above. Not for
 // buttons, image links, whole boxes that are links, the menu, the page
 // titles in the top bars and the category tags on the homepage.
-const NO_DOT = '#site-menu, .bubble, .page-info, .site-header, .label-wrapper, .skip-link'
+const NO_DOT = '#site-menu, .bubble, .page-info, .site-header, .label-wrapper, .skip-link, .shop-item-page__exhibition-link, .schließen-btn'
 // Phone numbers, also the ones iOS turns into links by itself
 const NO_DOT_LINKS = 'a[href^="tel:"], a[x-apple-data-detectors]'
 const BLOCK_CONTENT = 'p, div, ul, ol, h1, h2, h3, h4, header, section'

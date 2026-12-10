@@ -144,7 +144,10 @@ body.reise .single-reise-page__buttons-wrapper-outer .reise-form-open {
     }
 
     // Trips: title, date and registration text are separate paragraphs
-    &--reise &__info p + p {
+    &--reise &__info p + p,
+    &--reise &__info p + ul,
+    &--reise &__info ul + p,
+    &--reise &__info ul + ul {
         margin-top: 1rem;
     }
 

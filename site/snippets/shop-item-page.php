@@ -3,7 +3,8 @@
 <?php
 // Editions and catalogues have order forms of their own (kv-forms plugin)
 $form       = $page->intendedTemplate()->name() === 'katalog' ? 'katalog' : 'edition';
-$formResult = $page->formResult($form);
+$soldOut    = $page->vergriffen()->toBool();
+$formResult = $soldOut ? null : $page->formResult($form);
 $orderLabel = kvFormConfig($form)?->formularOeffnen()->or(t('ui.order'))->value() ?? t('ui.order');
 
 // The exhibition that links this edition/catalogue (its fields „Zugehöriger
@@ -33,7 +34,9 @@ $exhibition = page('ausstellungen')?->children()->listed()
                 <?= $page->beschreibung()->kt() ?>
             </div>
             <div class="shop-item-page__order">
+                <?php if (!$soldOut): ?>
                 <button class="bestellen-btn" type="button" data-form-open><?= esc($orderLabel) ?></button>
+                <?php endif ?>
                 <?php if ($exhibition): ?>
                     <?php // Mobile only: the button bar below is hidden there ?>
                     <a class="shop-item-page__exhibition-link shop-item-page__exhibition-link--mobile" href="<?= $exhibition->url() ?>"><?= t('ui.exhibition') ?></a>
@@ -70,6 +73,8 @@ $exhibition = page('ausstellungen')?->children()->listed()
             <?php endforeach ?>
         </div>
     </div>
+    <?php if (!$soldOut): ?>
     <?php snippet('form-overlay', ['form' => $form, 'result' => $formResult]) ?>
+    <?php endif ?>
 </main>
 <?php snippet('page-end') ?>
